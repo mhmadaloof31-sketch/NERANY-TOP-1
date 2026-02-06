@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF NERANY TOP 1 - عالم الاحتراف</title>
+    <style>
+        /* إعدادات عامة - من عالم ثاني */
+        :root {
+            --primary-color: #ff4b2b;
+            --secondary-color: #ff416c;
+            --dark-bg: #0a0a0c;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --neon-shadow: 0 0 20px rgba(255, 75, 43, 0.5);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            height: 100%;
+        }
+
+        /* خلفية متحركة */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            z-index: -1;
+        }
+
+        /* شاشة تسجيل الدخول */
+        #login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: 0.8s;
+        }
+
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            width: 350px;
+            box-shadow: var(--neon-shadow);
+        }
+
+        .login-card h2 {
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            outline: none;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .login-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--primary-color);
+        }
+
+        /* الموقع الرئيسي (مخفي في البداية) */
+        #main-site {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 1s forwards;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        header h1 {
+            font-size: 3em;
+            text-shadow: var(--neon-shadow);
+            margin: 0;
+        }
+
+        header p {
+            color: #ccc;
+        }
+
+        /* كروت الحساسية */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(20, 20, 25, 0.8);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(30, 30, 35, 0.9);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sens-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sens-val {
+            color: #00ffcc;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: #ff4b2b;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تأثيرات إضافية */
+        .glitch {
+            text-shadow: 2px 0 red, -2px 0 blue;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page">
+        <div class="login-card">
+            <h2 class="glitch">FREE FIRE TOP 1</h2>
+            <p style="color: #aaa; margin-bottom: 20px;">ادخل إلى عالم الاحتراف</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="اسم المقاتل...">
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="كلمة المرور...">
+            </div>
+            <button class="login-btn" onclick="startEngine()">تسجيل الدخول</button>
+        </div>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div id="main-site">
+        <header>
+            <h1>إعدادات الهيدشوت <span style="color: var(--primary-color);">NERANY TOP</span></h1>
+            <p>تم تحديث الإعدادات حسب تحديث 2026 الأخير</p>
+        </header>
+
+        <div class="container">
+            <!-- iPhone -->
+            <div class="card">
+                <h3>أجهزة iPhone <span class="badge">iOS</span></h3>
+                <div class="sens-row"><span>عام (General)</span> <span class="sens-val">180</span></div>
+                <div class="sens-row"><span>نقطة حمراء</span> <span class="sens-val">95</span></div>
+                <div class="sens-row"><span>عدسة 2x</span> <span class="sens-val">90</span></div>
+                <div class="sens-row"><span>عدسة 4x</span> <span class="sens-val">88</span></div>
+                <div class="sens-row"><span>DPI</span> <span class="sens-val">Default</span></div>
+            </div>
+
+            <!-- Samsung -->
+            <div class="card">
+                <h3>أجهزة Samsung <span class="badge">Android</span></h3>
+                <div class="sens-row"><span>عام (General)</span> <span class="sens-val">190</span></div>
+                <div class="sens-row"><span>نقطة حمراء</span> <span class="sens-val">100</span></div>
+                <div class="sens-row"><span>عدسة 2x</span> <span class="sens-val">95</span></div>
+                <div class="sens-row"><span>عدسة 4x</span> <span class="sens-val">92</span></div>
+                <div class="sens-row"><span>DPI</span> <span class="sens-val">600</span></div>
+            </div>
+
+            <!-- Xiaomi/Poco -->
+            <div class="card">
+                <h3>Xiaomi / POCO <span class="badge">Pro</span></h3>
+                <div class="sens-row"><span>عام (General)</span> <span class="sens-val">195</span></div>
+                <div class="sens-row"><span>نقطة حمراء</span> <span class="sens-val">90</span></div>
+                <div class="sens-row"><span>عدسة 2x</span> <span class="sens-val">85</span></div>
+                <div class="sens-row"><span>عدسة 4x</span> <span class="sens-val">80</span></div>
+                <div class="sens-row"><span>DPI</span> <span class="sens-val">550</span></div>
+            </div>
+
+             <!-- Custom Settings -->
+             <div class="card" style="border-left-color: #00ffcc;">
+                <h3 style="color: #00ffcc;">إعدادات المحاكي <span class="badge" style="background: #00ffcc; color: black;">PC</span></h3>
+                <div class="sens-row"><span>Mouse Sensitivity X</span> <span class="sens-val">1.25</span></div>
+                <div class="sens-row"><span>Mouse Sensitivity Y</span> <span class="sens-val">1.80</span></div>
+                <div class="sens-row"><span>DPI Mouse</span> <span class="sens-val">800</span></div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 50px; color: #555;">
+            <p>© 2026 FREE FIRE SENS MASTER - تصميم من عالم آخر</p>
+        </footer>
+    </div>
+
+    <script>
+        function startEngine() {
+            const username = document.getElementById('username').value;
+            if(username.trim() === "") {
+                alert("الرجاء إدخال اسمك أيها المقاتل!");
+                return;
+            }
+
+            // إخفاء صفحة الدخول مع حركة انسيابية
+            document.getElementById('login-page').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-site').style.display = 'block';
+                // ترحيب شخصي
+                alert("أهلاً بك يا " + username + " في قاعدة بيانات الاحتراف.");
+            }, 800);
+        }
+    </script>
+</body>
+</html>
